@@ -1,17 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import gsap from 'gsap';
+
+const cursorMediaQuery = '(min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)';
+
+const subscribeToCursorMedia = (callback) => {
+  const media = window.matchMedia(cursorMediaQuery);
+  media.addEventListener('change', callback);
+
+  return () => {
+    media.removeEventListener('change', callback);
+  };
+};
+
+const getCursorSnapshot = () => {
+  return window.matchMedia(cursorMediaQuery).matches;
+};
 
 const CustomCursor = () => {
   const dotRef = useRef(null);
   const followerRef = useRef(null);
   const textRef = useRef(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice || window.innerWidth < 1024) return;
-    setIsDesktop(true);
-  }, []);
+  const isDesktop = useSyncExternalStore(
+    subscribeToCursorMedia,
+    getCursorSnapshot
+  );
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -21,7 +33,7 @@ const CustomCursor = () => {
     const cursorText = textRef.current;
     if (!dot || !follower) return;
 
-    document.documentElement.style.cursor = 'none';
+    document.documentElement.classList.add('custom-cursor-active');
 
     const setDotX = gsap.quickSetter(dot, 'x', 'px');
     const setDotY = gsap.quickSetter(dot, 'y', 'px');
@@ -122,7 +134,7 @@ const CustomCursor = () => {
     document.documentElement.addEventListener('mouseenter', handleMouseEnter);
 
     return () => {
-      document.documentElement.style.cursor = '';
+      document.documentElement.classList.remove('custom-cursor-active');
       window.removeEventListener('mousemove', handleMouseMove);
       gsap.ticker.remove(updateFollower);
       document.removeEventListener('mouseover', handleMouseOver);

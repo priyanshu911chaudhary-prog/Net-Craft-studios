@@ -60,11 +60,11 @@ const Team = () => {
             <section className={`${styles.section} ${styles.hero}`}>
                 <div className="flex flex-col items-center justify-center gap-4 max-w-3xl px-4 sm:px-6">
                     <h2 className="text-[clamp(3.5rem,12vw,6.5rem)] leading-[0.8] uppercase tracking-wide text-[#555] font-bold text-center" style={{ fontFamily: "Mango Grotesque" }}>
-                        Meet The Team
+                        Example Team Layout
                     </h2>
                     <p className="font-sans text-[clamp(1.15rem,3vw,1.35rem)] leading-[1.6rem] md:leading-[2rem] text-[#4a4a4a] text-center">
-                        Our team is a collective of visionary designers, meticulous developers, and strategic thinkers.
-                        We bring diverse perspectives together to craft digital experiences that resonate and inspire.
+                        Illustrative profiles demonstrate an agency team layout and its scroll-driven interactions.
+                        These profiles are not a verified team roster.
                     </p>
                 </div>
             </section>
@@ -132,7 +132,7 @@ const Team = () => {
                         EXTRAORDINARY
                     </h2>
                     <p className="font-[Boldonsemi_bold] text-[clamp(1rem,4vw,1.35rem)] leading-relaxed text-[#4a4a4a] text-center mt-2 md:mt-4 px-2">
-                        We are always looking for passionate individuals to join our hive.
+                        A creative studio concept exploring interaction, typography and motion.
                     </p>
                 </div>
             </section>

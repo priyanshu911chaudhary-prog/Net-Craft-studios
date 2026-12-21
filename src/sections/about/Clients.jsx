@@ -113,7 +113,7 @@ const Clients = () => {
   return (
     <section className="bg-transparent pt-0 pb-10 overflow-hidden w-full my-8 lg:my-12">
       <h2 className="font-sans text-[clamp(14px,4vw,1.1rem)] uppercase tracking-widest text-[#555] mx-4 md:mx-8 lg:mx-14 px-0 lg:px-6 mb-8 lg:mb-12 font-bold text-center lg:text-left" style={{ fontFamily: "Major Mono Display, sans-serif" }}>
-        Trusted by great brands
+        Brand references (not a client list)
       </h2>
 
       {/* Row 1 — moves left */}

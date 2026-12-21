@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { FaInstagram, FaXTwitter, FaLinkedinIn, FaGithub } from 'react-icons/fa6';
+import { FaGithub } from 'react-icons/fa6';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -64,23 +64,14 @@ const Footer = () => {
       {/* Social Icons Row */}
       <div ref={socialRef} className="flex items-center justify-center gap-8 mt-8">
 
-        <a href="#" className="text-[#0D0D0D] text-[22px] hover:opacity-60 transition-opacity duration-300" aria-label="Instagram">
-          <FaInstagram />
-        </a>
-        <a href="#" className="text-[#0D0D0D] text-[22px] hover:opacity-60 transition-opacity duration-300" aria-label="Twitter / X">
-          <FaXTwitter />
-        </a>
-        <a href="#" className="text-[#0D0D0D] text-[22px] hover:opacity-60 transition-opacity duration-300" aria-label="LinkedIn">
-          <FaLinkedinIn />
-        </a>
-        <a href="#" className="text-[#0D0D0D] text-[22px] hover:opacity-60 transition-opacity duration-300" aria-label="GitHub">
+        <a href="https://github.com/priyanshu911chaudhary-prog/Net-Craft-studios" className="text-[#0D0D0D] text-[22px] hover:opacity-60 transition-opacity duration-300" aria-label="Project source on GitHub">
           <FaGithub />
         </a>
       </div>
 
       {/* Bottom Text */}
       <div ref={textRef} className="mt-12 flex flex-col items-center text-center font-sans text-[11px] tracking-widest text-[#0D0D0D]/50 uppercase leading-relaxed">
-        <p>© NETCRAFT WEB STUDIO 2026</p>
+        <p>NETCRAFT WEB STUDIO - CONCEPT PROJECT</p>
         <p>MADE BY PRIYANSHU CHAUDHARY.</p>
       </div>
 

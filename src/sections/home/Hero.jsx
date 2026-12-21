@@ -7,7 +7,7 @@ const Hero = () => {
 
   useEffect(() => {
     // Only disable global nav on desktop where pinning occurs
-    if (window.innerWidth >= 1024) {
+    if (window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) {
       window.disableGlobalNav = true;
     }
     return () => {
@@ -23,7 +23,7 @@ const Hero = () => {
   const canvasRef = useRef(null);
 
   useGSAP(() => {
-    heroScrollAnimation({ sectionRef, leftTextRef, rightTextRef, cardWrapRef, cardLabelsRef, scrollLabelRef, canvasRef })
+    return heroScrollAnimation({ sectionRef, leftTextRef, rightTextRef, cardWrapRef, cardLabelsRef, scrollLabelRef, canvasRef });
   }, { scope: sectionRef });
 
   return (
@@ -50,13 +50,15 @@ const Hero = () => {
         {/* Center Column (Static image on mobile, scales on desktop) */}
         <div ref={cardWrapRef} className="w-full sm:w-[80%] md:w-[60%] lg:w-[25%] flex flex-col relative z-20 mx-auto lg:mx-0">
           <div ref={cardLabelsRef} className="flex justify-between items-center w-full mb-2 text-[#555] text-[10px] sm:text-[11px] uppercase tracking-widest font-sans font-medium">
-            <span>Web experiences</span>
+            <span>Third-party reference reel</span>
             <span>2026</span>
           </div>
           {/* Image Sequence Canvas (Displays static frame 0 on mobile) */}
           <div className="w-full aspect-[4/3] lg:aspect-[16/9] bg-neutral-200 relative overflow-hidden rounded-md lg:rounded-none">
             <canvas 
               ref={canvasRef}
+              role="img"
+              aria-label="Net-Craft studio visual showcase"
               className="absolute inset-0 w-full h-full object-cover z-10"
             ></canvas>
           </div>

@@ -23,24 +23,33 @@ export function heroScrollAnimation({
   const frameCount = 300;
   const currentFrame = index => new URL(`../../assets/images/video-img/${(index + 1).toString().padStart(1, '0')}.jpg`, import.meta.url).href;
 
-  const images = [];
+  const images = new Array(frameCount);
   const seq = { frame: 0 };
-
-  for (let i = 0; i < frameCount; i++) {
-    const img = new Image();
-    img.src = currentFrame(i);
-    images.push(img);
-  }
-
-  // Draw the first frame immediately so mobile has a gorgeous static image
-  images[0].onload = render;
+  let disposed = false;
 
   function render() {
-    const frameIndex = Math.round(seq.frame); 
-    if (images[frameIndex] && images[frameIndex].complete) {
-      context.drawImage(images[frameIndex], 0, 0, 1920, 1080);
+    if (disposed || !context) return;
+    const index = Math.max(0, Math.min(frameCount - 1, Math.round(seq.frame)));
+    const image = images[index];
+    if (image?.complete && image.naturalWidth > 0) {
+      context.drawImage(image, 0, 0, 1920, 1080);
+      if (index === 0) canvas.dataset.heroFrameReady = 'true';
     }
   }
+
+  function loadFrame(index) {
+    if (disposed || images[index]) return;
+    const image = new Image();
+    images[index] = image;
+    image.onload = () => {
+      if (!disposed && Math.round(seq.frame) === index) render();
+    };
+    image.src = currentFrame(index);
+  }
+
+  // Mobile and desktop both need the first frame. Only desktop needs the rest.
+  loadFrame(0);
+  render();
 
   // Common preloader check is removed from here and moved to the dynamic check function
   const h1 = document.getElementById('h1forhero');
@@ -54,7 +63,10 @@ export function heroScrollAnimation({
   // ==========================================
   // DESKTOP: FULL ANIMATION (>= 1024px)
   // ==========================================
-  mm.add("(min-width: 1024px)", () => {
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    seq.frame = 0;
+    render();
+    for (let i = 1; i < frameCount; i++) loadFrame(i);
     
     // 1. Intro Reveal Wipe (Created paused)
     const introTl = gsap.timeline({ paused: true });
@@ -174,7 +186,9 @@ export function heroScrollAnimation({
   // ==========================================
   // MOBILE/TABLET: STATIC LAYOUT (< 1024px)
   // ==========================================
-  mm.add("(max-width: 1023px)", () => {
+  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+    seq.frame = 0;
+    render();
     
     // Only do the initial entry wipe so it looks nice on load.
     // NO scroll triggers, NO pinning, NO complex math.
@@ -213,5 +227,18 @@ export function heroScrollAnimation({
     };
   });
 
-  return () => mm.revert(); // Ensure MatchMedia cleans up on unmount
+  // Reduced motion: use the existing first frame without the pinned sequence or entry wipe.
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    seq.frame = 0;
+    render();
+    window.disableGlobalNav = false;
+  });
+
+  return () => {
+    if (disposed) return;
+    disposed = true;
+    delete canvas.dataset.heroFrameReady;
+    images.forEach(image => { image.onload = null; });
+    mm.revert();
+  };
 }

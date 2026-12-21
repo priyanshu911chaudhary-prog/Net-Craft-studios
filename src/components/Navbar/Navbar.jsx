@@ -86,7 +86,8 @@ const Navbar = () => {
   }, { scope: navRef }); // Scoped to this component so it cleans itself up safely
 
   return (
-    <nav 
+    <nav
+      aria-label="Primary navigation"
       ref={navRef} 
       className={`fixed top-0 left-0 w-full z-[10000] px-4 min-[400px]:px-6 md:px-12 lg:px-19 py-6 md:py-8 flex ${isHomePage ? 'justify-center md:justify-between' : 'justify-center md:justify-end'} items-center text-[#0D0D0D] font-sans text-[9.5px] min-[375px]:text-[10px] md:text-[11px] lg:text-[12px] tracking-wider md:tracking-widest font-medium pointer-events-auto will-change-transform`}
     >
@@ -108,16 +109,16 @@ const Navbar = () => {
       {/* RIGHT COLUMN: Always Visible, Scales Down to Fit */}
       <ul className="flex items-center gap-3 min-[400px]:gap-4 md:gap-6">
         <li>
-          <Link to="/" onClick={(event) => handleNavWithTransition(event, '/')} className="hover:opacity-60 transition-opacity px-1 py-2">HOME</Link>
+          <Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined} onClick={(event) => handleNavWithTransition(event, '/')} className="hover:opacity-60 transition-opacity px-1 py-2">HOME</Link>
         </li>
         <li>
-          <Link to="/about" onClick={(event) => handleNavWithTransition(event, '/about')} className="hover:opacity-60 transition-opacity px-1 py-2">ABOUT</Link>
+          <Link to="/about" aria-current={location.pathname === '/about' ? 'page' : undefined} onClick={(event) => handleNavWithTransition(event, '/about')} className="hover:opacity-60 transition-opacity px-1 py-2">ABOUT</Link>
         </li>
         <li>
-          <Link to="/contact" onClick={(event) => handleNavWithTransition(event, '/contact')} className="hover:opacity-60 transition-opacity px-1 py-2">CONTACT</Link>
+          <Link to="/contact" aria-current={location.pathname === '/contact' ? 'page' : undefined} onClick={(event) => handleNavWithTransition(event, '/contact')} className="hover:opacity-60 transition-opacity px-1 py-2">CONTACT</Link>
         </li>
         <li>
-          <Link to="/portal" onClick={(event) => handleNavWithTransition(event, '/portal')} className="hover:opacity-60 transition-opacity px-1 py-2">PORTAL</Link>
+          <Link to="/portal" aria-current={location.pathname === '/portal' ? 'page' : undefined} onClick={(event) => handleNavWithTransition(event, '/portal')} className="hover:opacity-60 transition-opacity px-1 py-2">PORTAL</Link>
         </li>
       </ul>
 

@@ -16,6 +16,8 @@ export function contactAnimation({
   let currentIconIndex = 1;
   let isAnimating = false;
   let lastSwitchTime = 0;
+  let disposed = false;
+  let pendingFrame = 0;
 
   if (!contactInfoParent || !contentTrack || !activeLayer || !idleLayer || iconSources.length === 0) {
     return () => {};
@@ -36,7 +38,7 @@ export function contactAnimation({
   function switchIconSmooth(nextIconIndex) {
     const now = performance.now();
     // Cooldown logic exact to specifications
-    if (isAnimating || now - lastSwitchTime < 240) return;
+    if (disposed || isAnimating || now - lastSwitchTime < 240) return;
     isAnimating = true;
 
     const src = iconSources[(nextIconIndex - 1) % iconSources.length];
@@ -73,7 +75,7 @@ export function contactAnimation({
 
 
   function getScrollBasedIconIndex(scrollState) {
-    if (!scrollState || scrollState.limit <= 0) {
+    if (!scrollState || !Number.isFinite(scrollState.limit) || !Number.isFinite(scrollState.scroll) || scrollState.limit <= 0) {
       return null;
     }
 
@@ -91,6 +93,7 @@ export function contactAnimation({
   const gapEasePower = 1.25;
 
   function updateContactAnimation(scrollState) {
+    if (disposed) return;
     const centerY = window.innerHeight / 2;
     let closestDist = Infinity;
     let closestIndex = -1;
@@ -138,7 +141,8 @@ export function contactAnimation({
       latestScrollState = state;
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(() => {
+        pendingFrame = requestAnimationFrame(() => {
+          pendingFrame = 0;
           updateContactAnimation(latestScrollState);
           ticking = false;
         });
@@ -153,12 +157,14 @@ export function contactAnimation({
   }
 
   // Initial render calculation
-  requestAnimationFrame(updateContactAnimation);
+  // Run the initial layout synchronously, without treating a RAF timestamp as scroll state.
+  updateContactAnimation(null);
 
   // Return strictly the cleanup function
   return () => {
-    if (lenis) {
-      lenis.off('scroll', handleLenisScroll);
-    }
+    disposed = true;
+    if (pendingFrame) cancelAnimationFrame(pendingFrame);
+    if (lenis) lenis.off('scroll', handleLenisScroll);
+    gsap.killTweensOf([activeLayer, idleLayer]);
   };
 }

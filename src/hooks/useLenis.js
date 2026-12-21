@@ -1,15 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Lenis from '@studio-freight/lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const subscribeMotion = (callback) => {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', callback);
+  return () => media.removeEventListener('change', callback);
+};
+const getReducedMotion = () => window.matchMedia(motionQuery).matches;
+
 export const useLenis = () => {
+  const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, () => false);
   const lenisRef = useRef(null);
   const [lenisInstance, setLenisInstance] = useState(null);
 
   useEffect(() => {
+    if (reducedMotion) return;
     // 1. Initialize Lenis with smooth options
     const lenis = new Lenis({
       duration: 1.2,
@@ -42,7 +52,7 @@ export const useLenis = () => {
       lenisRef.current = null;
       setLenisInstance(null);
     };
-  }, []);
+  }, [reducedMotion]);
 
   return lenisInstance;
 };

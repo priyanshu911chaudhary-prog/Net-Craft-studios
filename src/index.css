@@ -82,8 +82,31 @@ html.lenis {
 }
 
 /* Hide native cursor on desktop when custom cursor is active */
-@media (min-width: 1024px) and (pointer: fine) {
-  *, *::before, *::after {
+@media (min-width: 1024px) and (pointer: fine) and (hover: hover) {
+  html.custom-cursor-active *,
+  html.custom-cursor-active *::before,
+  html.custom-cursor-active *::after {
     cursor: none !important;
   }
+
+  html.custom-cursor-active input,
+  html.custom-cursor-active textarea,
+  html.custom-cursor-active [contenteditable] {
+    cursor: text !important;
+  }
+
+  html.custom-cursor-active select {
+    cursor: auto !important;
+  }
+}
+
+/* Keyboard focus remains visible even when the animated navbar is hidden. */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #2563eb !important;
+  outline-offset: 3px;
+}
+nav:has(:focus-visible) {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
 }

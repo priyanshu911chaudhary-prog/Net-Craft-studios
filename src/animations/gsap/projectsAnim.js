@@ -44,6 +44,7 @@ export function projectsScrollAnimation({
   // --- GPU LAYER PROMOTION ---
   // Force composited layers on mobile so transforms skip the main thread entirely
   const isMobile = window.innerWidth < 1024;
+  let trigger;
 
   if (isMobile) {
     // Promote containers to their own GPU layers
@@ -62,7 +63,7 @@ export function projectsScrollAnimation({
     let lastActiveImg = -1;
     let lastActiveName = -1;
 
-    ScrollTrigger.create({
+    trigger = ScrollTrigger.create({
       trigger: spotlightSection,
       start: "top top",
       end: `+=${window.innerHeight * 5}px`,
@@ -125,7 +126,7 @@ export function projectsScrollAnimation({
     });
   } else {
     // --- DESKTOP: Original logic (scrub: 1.5 for smoothness) ---
-    ScrollTrigger.create({
+    trigger = ScrollTrigger.create({
       trigger: spotlightSection,
       start: "top top",
       end: `+=${window.innerHeight * 5}px`,
@@ -191,5 +192,7 @@ export function projectsScrollAnimation({
   // Cleanup
   return () => {
     window.removeEventListener('resize', resizeHandler);
+    clearTimeout(resizeTimer);
+    trigger?.kill();
   };
 }

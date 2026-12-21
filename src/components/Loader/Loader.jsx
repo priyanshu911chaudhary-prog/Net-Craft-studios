@@ -22,9 +22,10 @@ const Loader = ({ onComplete }) => {
   };
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
   }, []);
 
@@ -38,7 +39,7 @@ const Loader = ({ onComplete }) => {
       digits: digitsRef.current,
     };
 
-    runPreloaderAnim(domRefs, () => {
+    return runPreloaderAnim(domRefs, () => {
       // Clear the pre-render black background
       document.documentElement.style.backgroundColor = '';
       setIsFinished(true);

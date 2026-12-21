@@ -60,13 +60,12 @@ const Story = () => {
                 </h2>
                 <div className="max-w-2xl space-y-6 lg:pr-11 mx-auto lg:mx-0">
                     <p ref={p1Ref} className="font-sans text-[clamp(1.15rem,3vw,1.35rem)] leading-relaxed text-[#4a4a4a] text-center lg:text-left">
-                        The Net-Craft Studio was built to turn bold ideas into high-performing digital experiences. We work at
-                        the intersection of visual identity, interaction design, and technical precision to create work
-                        that feels premium and performs in the real world.
+                        Net-Craft Studio is a frontend portfolio concept exploring the intersection of visual identity,
+                        interaction design and technical implementation through an animation-led agency website.
                     </p>
                     <p ref={p2Ref} className="font-sans text-[clamp(1.15rem,3vw,1.35rem)] leading-relaxed text-[#4a4a4a] text-center lg:text-left">
-                        Every project moves through a focused rhythm: strategy first, design with intention, and build
-                        with performance at the core. That is how we help brands launch experiences people remember.
+                        The experience follows an editorial rhythm: concept work, intentional motion and a focused
+                        exploration of creative frontend development.
                     </p>
                     <div ref={listRef} className="flex items-center justify-center lg:justify-start gap-4">
                         <p className="font-sans text-[10px] md:text-[12px] uppercase tracking-widest text-[#555]">

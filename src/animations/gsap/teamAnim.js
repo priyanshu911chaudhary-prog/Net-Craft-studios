@@ -13,7 +13,7 @@ export function teamAnimation({ sectionRef, memberRefs, cardRefs, initialRefs })
     let cardSlideInAnimation = null;
 
     function initTeamAnimations() {
-        if (window.innerWidth < 1000) {
+        if (window.innerWidth <= 1000) {
             if (cardPlaceholderEntrance) cardPlaceholderEntrance.kill();
             if (cardSlideInAnimation) cardSlideInAnimation.kill();
 
@@ -136,5 +136,6 @@ export function teamAnimation({ sectionRef, memberRefs, cardRefs, initialRefs })
         if (cardPlaceholderEntrance) cardPlaceholderEntrance.kill();
         if (cardSlideInAnimation) cardSlideInAnimation.kill();
         window.removeEventListener("resize", handleResize);
+        clearTimeout(resizeTimer);
     };
 }

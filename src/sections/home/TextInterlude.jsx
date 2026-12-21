@@ -13,7 +13,7 @@ const TextInterlude = () => {
       </h2>
 
       <p className="mt-4 md:mt-6 max-w-3xl font-sans text-sm md:text-base leading-relaxed text-[#4a4a4a] px-2">
-        A curated bridge from concept to craft. Scroll ahead to explore selected projects where strategy,
+        A frontend portfolio concept. The reference reel contains third-party visuals, not original client work. Scroll ahead to explore concept projects where strategy,
         visual language, and performance-first development come together.
       </p>
     </section>

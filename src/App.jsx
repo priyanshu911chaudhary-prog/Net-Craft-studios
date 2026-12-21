@@ -24,6 +24,11 @@ const App = () => {
         return;
       }
 
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        navigate(targetPath);
+        return;
+      }
+
       isTransitioningRef.current = true;
       shouldRevealRef.current = true;
 

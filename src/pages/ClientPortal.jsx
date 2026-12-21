@@ -7,33 +7,16 @@ import Footer from '../components/Footer/Footer';
 
 const ClientPortal = () => {
   const navigate = useNavigate();
-  const [currentStep, setCurrentStep] = useState(() => {
-    try {
-      const saved = localStorage.getItem('clientPortalData');
-      return saved ? JSON.parse(saved).currentStep ?? 0 : 0;
-    } catch { return 0; }
-  });
+  const [currentStep, setCurrentStep] = useState(0);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', project: '' });
+  const [isCompleted, setIsCompleted] = useState(false);
+  const stepTransitionRef = useRef(false);
+  const stepTweenRef = useRef(null);
 
-  const [formData, setFormData] = useState(() => {
-    try {
-      const saved = localStorage.getItem('clientPortalData');
-      return saved ? JSON.parse(saved).formData ?? { name: '', email: '', phone: '', project: '' } : { name: '', email: '', phone: '', project: '' };
-    } catch { return { name: '', email: '', phone: '', project: '' }; }
-  });
-
-  const [isCompleted, setIsCompleted] = useState(() => {
-    try {
-      const saved = localStorage.getItem('clientPortalData');
-      return saved ? JSON.parse(saved).isCompleted ?? false : false;
-    } catch { return false; }
-  });
-
-  const [wasAlreadyCompleted] = useState(() => {
-    try {
-      const saved = localStorage.getItem('clientPortalData');
-      return saved ? JSON.parse(saved).isCompleted === true : false;
-    } catch { return false; }
-  });
+  // Remove only this prototype's previously persisted draft, if present.
+  useEffect(() => {
+    try { localStorage.removeItem('clientPortalData'); } catch { /* Storage may be unavailable. */ }
+  }, []);
 
   const [countdown, setCountdown] = useState(5);
   
@@ -76,64 +59,89 @@ const ClientPortal = () => {
   }, { scope: sectionRef });
 
   const questions = [
-    { id: 'name', label: 'What is your name?', type: 'text', placeholder: 'Priyanshu Chaudhary' },
+    { id: 'name', label: 'What is your name?', type: 'text', placeholder: 'Demo User' },
     { id: 'email', label: "What's your email address?", type: 'email', placeholder: 'hello@example.com' },
-    { id: 'phone', label: "What's your phone number?", type: 'tel', placeholder: '+91 98765 43210' },
+    { id: 'phone', label: "What's your phone number?", type: 'tel', placeholder: 'Optional demo number' },
     { id: 'project', label: "Tell us about your project", type: 'text', placeholder: 'We need a new website...' }
   ];
 
+  const canAdvance = (index) => {
+    const question = questions[index];
+    if (!question) return false;
+    const value = formData[question.id].trim();
+    if (question.id === 'phone') return true;
+    if (question.id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    return value.length > 0;
+  };
+
   const handleNext = () => {
+    if (stepTransitionRef.current || isCompleted || !canAdvance(currentStep)) return;
     if (currentStep < questions.length - 1) {
       const currentContainer = containerRefs.current[currentStep];
       if (currentContainer) {
-        gsap.to(currentContainer, {
+        stepTransitionRef.current = true;
+        stepTweenRef.current = gsap.to(currentContainer, {
           opacity: 0,
           y: -30,
           filter: "blur(5px)",
           duration: 0.4,
           ease: 'power2.inOut',
-          onComplete: () => setCurrentStep(prev => prev + 1),
+          onComplete: () => {
+            setCurrentStep(prev => Math.min(prev + 1, questions.length - 1));
+            stepTweenRef.current = null;
+          },
         });
       } else {
-        setCurrentStep(prev => prev + 1);
+        stepTransitionRef.current = true;
+        setCurrentStep(prev => Math.min(prev + 1, questions.length - 1));
       }
     } else {
+      stepTransitionRef.current = true;
+      setFormData({ name: '', email: '', phone: '', project: '' });
       setIsCompleted(true);
     }
   };
 
-  const handleKeyDown = (e, index) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const currentVal = formData[questions[index].id].trim();
-      const isOptional = questions[index].id === 'phone';
-      if (currentVal !== '' || isOptional) {
-        handleNext();
-      }
+      handleNext();
     }
   };
 
   // Back navigation with GSAP animation
   const handleBack = () => {
+    if (stepTransitionRef.current || isCompleted) return;
     if (currentStep > 0) {
       const currentContainer = containerRefs.current[currentStep];
       if (currentContainer) {
-        gsap.to(currentContainer, {
+        stepTransitionRef.current = true;
+        stepTweenRef.current = gsap.to(currentContainer, {
           opacity: 0,
           y: 30,
           filter: "blur(5px)",
           duration: 0.4,
           ease: 'power2.inOut',
-          onComplete: () => setCurrentStep(prev => prev - 1),
+          onComplete: () => {
+            setCurrentStep(prev => Math.max(prev - 1, 0));
+            stepTweenRef.current = null;
+          },
         });
       } else {
-        setCurrentStep(prev => prev - 1);
+        stepTransitionRef.current = true;
+        setCurrentStep(prev => Math.max(prev - 1, 0));
       }
     }
   };
 
+  useEffect(() => () => {
+    stepTweenRef.current?.kill();
+  }, []);
+
+  // Release the transition lock only once React has committed the new step.
   // GSAP Animation: Slide and fade in the new question, and auto-focus the input
   useEffect(() => {
+    stepTransitionRef.current = false;
     if (!isCompleted && containerRefs.current[currentStep]) {
       if (isInitialLoad.current) {
         isInitialLoad.current = false;
@@ -168,24 +176,16 @@ const ClientPortal = () => {
     }
   }, [isCompleted]);
 
-  // Save form data and step to localStorage whenever they change
-  useEffect(() => {
-    const payload = { formData, currentStep, isCompleted };
-    try {
-      localStorage.setItem('clientPortalData', JSON.stringify(payload));
-    } catch (e) {
-      console.error('Failed to save form data', e);
-    }
-  }, [formData, currentStep, isCompleted]);
+
 
   useEffect(() => {
-    if (isCompleted && !wasAlreadyCompleted && countdown > 0) {
+    if (isCompleted && countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
       return () => clearTimeout(timer);
-    } else if (isCompleted && !wasAlreadyCompleted && countdown === 0) {
+    } else if (isCompleted && countdown === 0) {
       navigate('/');
     }
-  }, [isCompleted, wasAlreadyCompleted, countdown, navigate]);
+  }, [isCompleted, countdown, navigate]);
 
   return (
     <div className="relative w-full min-h-screen bg-transparent text-[#0D0D0D] flex flex-col">
@@ -210,32 +210,14 @@ const ClientPortal = () => {
               </h2>
               <div className="max-w-2xl space-y-6">
                 <p ref={pRef} className="font-sans text-[1.1rem] sm:text-[1.25rem] lg:text-[1.35rem] leading-relaxed text-[#4a4a4a]">
-                  Let's build something great together. Tell us a bit about yourself and what you're looking to achieve, and our team will be in touch shortly.
+                  Explore a progressive enquiry form. This is a frontend demo: use fictional details. No enquiry is submitted and this form does not save drafts.
                 </p>
               </div>
             </div>
 
             {/* --- Right Column: Interactive Progressive Form OR Completion State --- */}
             <div ref={rightColumnRef} className="w-full lg:w-1/2 flex flex-col gap-12 lg:pt-4">
-              {wasAlreadyCompleted ? (
-                <div className="completion-msg w-full flex flex-col items-start justify-center text-left py-4">
-                  <h2 className="text-[2.5rem] md:text-[3.5rem] font-bold text-[#0D0D0D] tracking-tight mb-2 leading-none">
-                    Welcome Back
-                  </h2>
-                  <p className="text-[1.1rem] sm:text-[1.25rem] md:text-[1.5rem] text-[#4a4a4a] font-medium mb-8 max-w-[530px]">
-                    Your enquiry reached us. We will reach you soon.
-                  </p>
-                  <button
-                    onClick={() => {
-                      localStorage.removeItem('clientPortalData');
-                      window.location.reload();
-                    }}
-                    className="min-h-[44px] min-w-[44px] px-8 py-3 bg-[#0D0D0D] text-[#F0EDE6] rounded-full text-[14px] font-bold uppercase tracking-widest hover:bg-[#4a4a4a] transition-all"
-                  >
-                    Start New Enquiry
-                  </button>
-                </div>
-              ) : !isCompleted ? (
+              {!isCompleted ? (
                 questions.map((q, index) => (
                   index === currentStep && (
                     <div
@@ -253,11 +235,16 @@ const ClientPortal = () => {
                         placeholder={index === currentStep ? q.placeholder : ''}
                         value={formData[q.id]}
                         onChange={(e) => setFormData({ ...formData, [q.id]: e.target.value })}
-                        onKeyDown={(e) => handleKeyDown(e, index)}
+                        onKeyDown={handleKeyDown}
                         className="bg-transparent border-b-[1px] md:border-b-2 border-[#0D0D0D]/30 focus:border-[#0D0D0D] text-[1.2rem] md:text-[2.2rem] text-[#0D0D0D] py-2 outline-none transition-colors w-full max-w-[530px] placeholder:text-[#0D0D0D]/20 font-sans"
+                        aria-invalid={q.id === 'email' && formData.email.trim() !== '' && !canAdvance(index)}
                         autoComplete="off"
                       />
                       
+                      {q.id === 'email' && formData.email.trim() !== '' && !canAdvance(index) && (
+                        <p role="status" className="text-sm text-[#555]">Enter a valid email address.</p>
+                      )}
+
                       {/* OK Button & Enter Hint (Only visible on active step) */}
                       {index === currentStep && (
                         <div className="buttons-wrapper flex flex-wrap items-center gap-4 mt-4">
@@ -271,7 +258,7 @@ const ClientPortal = () => {
                           )}
                           <button
                             onClick={handleNext}
-                            disabled={formData[q.id].trim() === '' && q.id !== 'phone'} // Phone is optional
+                            disabled={!canAdvance(index)}
                             className="min-h-[44px] min-w-[44px] px-8 py-3 bg-[#0D0D0D] text-[#F0EDE6] rounded-full text-[14px] font-bold uppercase tracking-widest disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#4a4a4a] transition-all"
                           >
                             OK
@@ -291,7 +278,7 @@ const ClientPortal = () => {
                     Thank you!
                   </h2>
                   <p className="text-[1.1rem] sm:text-[1.25rem] md:text-[1.5rem] text-[#4a4a4a] font-medium mb-8 max-w-[530px]">
-                    We've received your details. We'll be in touch with you shortly to discuss your project.
+                    Demo complete. No enquiry has been sent.
                   </p>
                   <p className="text-[0.75rem] sm:text-[0.85rem] text-[#555] font-sans tracking-widest uppercase flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>

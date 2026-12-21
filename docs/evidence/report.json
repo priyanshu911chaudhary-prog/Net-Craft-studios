@@ -1,0 +1,370 @@
+{
+  "summary": {
+    "passed": 43,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "Desktop home opens and preloader completes",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop canvas draws a frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop home has no horizontal document overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop cold-home metrics collected",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop canvas changes during pinned scroll",
+      "status": "PASS"
+    },
+    {
+      "name": "Seven project gallery entries are present",
+      "status": "PASS"
+    },
+    {
+      "name": "Home reload retains completed preloader session",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop custom cursor active",
+      "status": "PASS"
+    },
+    {
+      "name": "Custom cursor responds to viewport resize",
+      "status": "PASS"
+    },
+    {
+      "name": "Home to About via actual navbar transition",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct About route and three team cards",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct Contact route and live clock",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct Portal route, back/forward, optional phone and completion",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile home completes loader and dismisses overlay",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile canvas displays first frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile has no custom cursor or horizontal document overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile cold-home metrics collected",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile direct About, Contact and Portal routes",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: desktop still requests all 300 hero frames",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: cold mobile requests only the first hero frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: narrow cold load draws only frame one",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: widening viewport enables all desktop frames and animation",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: narrowing again restores the static first frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3B: repeated SPA home and about visits retain one mobile project pin",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3B: team pin is restored and removed across responsive resizes",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3B: contact remount and resize preserve live clock and icon resources",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3C: seven gallery images decode on desktop and mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3D: cold mobile loader completes and canvas matches the source frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3D: pending gallery image does not block loader completion",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3D: delayed hero frame uses bounded fallback and renders after release",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4A: invalid email cannot advance by button or Enter",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4A: burst navigation cannot skip or underflow steps",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4A: demo clears legacy draft, does not persist or transmit form data",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.1: mobile dialog traps background focus and has an accessible name",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.1: keyboard focus and current route are exposed in primary navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.2: reduced-motion desktop uses a static hero, native scrolling and no custom cursor",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.2: changing motion preference restores normal desktop hero and then static mode",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.2: reduced-motion navigation bypasses the page transition wipe",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4B.2: original hero poster options generated from existing frames",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4C: homepage identifies reference reel and concept projects without dummy links",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 4C: About and Contact disclose illustrative content and disconnected contact channels",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught page errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 3A: no HTTP or unexpected request failures",
+      "status": "PASS"
+    }
+  ],
+  "observations": {
+    "browser": "161.0.8219.4",
+    "desktopColdHome": {
+      "heroRequestsIssued": 300,
+      "completedHeroResources": 247,
+      "heroEncodedBodyBytes": 38697428,
+      "heroTransferBytes": 38771528,
+      "allCompletedResourceTransferBytes": 39646207,
+      "viewportWidth": 1440,
+      "documentWidth": 1440
+    },
+    "aboutImageReadiness": [
+      {
+        "label": "desktop-spa-about",
+        "route": "/about",
+        "ready": 15,
+        "expected": 15,
+        "missing": []
+      },
+      {
+        "label": "desktop-direct-about",
+        "route": "/about",
+        "ready": 15,
+        "expected": 15,
+        "missing": []
+      },
+      {
+        "label": "mobile-direct-about",
+        "route": "/about",
+        "ready": 15,
+        "expected": 15,
+        "missing": []
+      },
+      {
+        "label": "phase4c-about",
+        "route": "/about",
+        "ready": 15,
+        "expected": 15,
+        "missing": []
+      }
+    ],
+    "portalPersistsDemoData": false,
+    "mobileColdHome": {
+      "heroRequestsIssued": 1,
+      "completedHeroResources": 1,
+      "heroEncodedBodyBytes": 31556,
+      "heroTransferBytes": 31856,
+      "allCompletedResourceTransferBytes": 6120057,
+      "viewportWidth": 390,
+      "documentWidth": 390
+    },
+    "galleryImageReadiness": [
+      {
+        "label": "desktop",
+        "images": [
+          {
+            "url": "/assets/project-1-DvA4eI43.jpg",
+            "ready": true,
+            "width": 1600,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-2-Bfk-8rTP.jpg",
+            "ready": true,
+            "width": 1800,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-3-Rm3-tv84.jpg",
+            "ready": true,
+            "width": 2400,
+            "height": 1547
+          },
+          {
+            "url": "/assets/project-4-C4fPG9b-.jpg",
+            "ready": true,
+            "width": 2085,
+            "height": 3706
+          },
+          {
+            "url": "/assets/project-5-S70QKxMn.jpg",
+            "ready": true,
+            "width": 1800,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-6-DzgUGJAB.jpg",
+            "ready": true,
+            "width": 2400,
+            "height": 1600
+          },
+          {
+            "url": "/assets/project-7-CQi5FJOd.jpg",
+            "ready": true,
+            "width": 1350,
+            "height": 2400
+          }
+        ]
+      },
+      {
+        "label": "mobile",
+        "images": [
+          {
+            "url": "/assets/project-1-DvA4eI43.jpg",
+            "ready": true,
+            "width": 1600,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-2-Bfk-8rTP.jpg",
+            "ready": true,
+            "width": 1800,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-3-Rm3-tv84.jpg",
+            "ready": true,
+            "width": 2400,
+            "height": 1547
+          },
+          {
+            "url": "/assets/project-4-C4fPG9b-.jpg",
+            "ready": true,
+            "width": 2085,
+            "height": 3706
+          },
+          {
+            "url": "/assets/project-5-S70QKxMn.jpg",
+            "ready": true,
+            "width": 1800,
+            "height": 2400
+          },
+          {
+            "url": "/assets/project-6-DzgUGJAB.jpg",
+            "ready": true,
+            "width": 2400,
+            "height": 1600
+          },
+          {
+            "url": "/assets/project-7-CQi5FJOd.jpg",
+            "ready": true,
+            "width": 1350,
+            "height": 2400
+          }
+        ]
+      }
+    ],
+    "loaderColdMobile": {
+      "elapsedMs": 3032,
+      "frameReady": true,
+      "sessionComplete": true,
+      "meanAbsoluteRgbDifference": 0,
+      "sourceMeanRgb": 0.2081886574074074
+    },
+    "loaderDelay_gallery": {
+      "elapsedMs": 2430,
+      "frameReady": true,
+      "sessionComplete": true
+    },
+    "loaderDelay_hero": {
+      "elapsedMs": 5225,
+      "frameReady": false,
+      "sessionComplete": true
+    },
+    "portalPrivacy": {
+      "legacyDraftRemoved": true,
+      "unrelatedStoragePreserved": true,
+      "freshFormOnReturn": true,
+      "observedDraftWrites": 0,
+      "observedUnexpectedRequests": 0
+    },
+    "reducedMotionColdDesktop": {
+      "heroRequestsIssued": 1,
+      "loader": {
+        "elapsedMs": 209,
+        "frameReady": true,
+        "sessionComplete": true
+      },
+      "heroPinned": false,
+      "lenisActive": false,
+      "customCursorActive": false
+    },
+    "reducedMotionNavigation": {
+      "samples": 92,
+      "active": 0
+    },
+    "posterOptions": 21
+  },
+  "errors": [],
+  "failedRequests": []
+}

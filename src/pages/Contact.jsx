@@ -21,14 +21,14 @@ const Contact = () => {
 
   // Base Data
   const baseContactData = [
-    { label: "Address",           value: "Greater Noida, IN" },
+    { label: "Location reference", value: "Greater Noida, IN" },
     { label: "Current Time",      value: currentTime },
-    { label: "General Inquiries", value: "hello@thenetcraft.studio" },
-    { label: "New Business",      value: "business@thenetcraft.studio" },
-    { label: "Collaborations",    value: "collab@thenetcraft.studio" },
-    { label: "Job Inquiries",     value: "jobs@thenetcraft.studio" },
-    { label: "Telephone",         value: "+91 98765 43210" },
-    { label: "Social Media",      value: "@thenetcraft.studio" },
+    { label: "General Inquiries", value: "Demo only" },
+    { label: "New Business",      value: "Not connected" },
+    { label: "Collaborations",    value: "Not connected" },
+    { label: "Job Inquiries",     value: "Not connected" },
+    { label: "Telephone",         value: "Not connected" },
+    { label: "Social Media",      value: "Not connected" },
   ];
 
   // Update Clock
@@ -64,7 +64,7 @@ const Contact = () => {
     return () => {
       if (cleanup) cleanup();
     };
-  }, { scope: contactInfoParentRef, dependencies: [lenis] });
+  }, { scope: contactInfoParentRef, dependencies: [lenis], revertOnUpdate: true });
 
   return (
     <main className="relative w-full min-h-screen bg-transparent overflow-x-hidden">

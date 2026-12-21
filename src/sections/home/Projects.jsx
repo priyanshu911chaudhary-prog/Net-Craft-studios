@@ -103,7 +103,7 @@ const ProjectCard = forwardRef(({ project, isFirst }, ref) => {
           className="project-img w-full h-full object-contain scale-[3.2] origin-center"
           loading="eager"
           decoding="async"
-          fetchpriority={isFirst ? "high" : "auto"}
+          fetchPriority={isFirst ? "high" : "auto"}
         />
       )}
       
@@ -120,12 +120,12 @@ const ProjectCard = forwardRef(({ project, isFirst }, ref) => {
            ))}
          </div>
          
-         <a href="#works" className="mt-4 sm:mt-10 group/btn relative inline-block text-[#0D0D0D] text-[9px] sm:text-[11px] md:text-[12px] uppercase tracking-widest font-medium overflow-hidden hover:opacity-60 transition-opacity pointer-events-auto min-h-[44px] min-w-[44px] flex items-center justify-center">
+         <span className="mt-4 sm:mt-10 group/btn relative inline-block text-[#0D0D0D] text-[9px] sm:text-[11px] md:text-[12px] uppercase tracking-widest font-medium overflow-hidden hover:opacity-60 transition-opacity pointer-events-none min-h-[44px] min-w-[44px] flex items-center justify-center">
            <span ref={hoverBtnRef} className="hover-btn inline-block translate-y-[110%] pb-1">
-             VIEW PROJECT
+             CONCEPT STUDY
            </span>
            <span ref={btnLineRef} className="btn-line absolute bottom-2 left-0 w-full h-[1px] bg-[#0D0D0D] origin-left scale-x-0"></span>
-         </a>
+         </span>
       </div>
     </div>
   );
@@ -154,7 +154,7 @@ const Projects = () => {
   };
 
   useGSAP(() => {
-    projectsScrollAnimation({
+    return projectsScrollAnimation({
       sectionRef,
       projectIndexRef,
       projectImagesContainerRef,
