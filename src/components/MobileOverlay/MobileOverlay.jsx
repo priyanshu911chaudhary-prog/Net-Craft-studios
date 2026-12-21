@@ -90,7 +90,7 @@ const MobileOverlay = () => {
             Continue Anyway
           </button>
           <span className="text-[10px] text-[#A0A0A0] tracking-widest uppercase">
-            — Priyanshu Chaudhary
+            — Priyanshu
           </span>
         </div>
 

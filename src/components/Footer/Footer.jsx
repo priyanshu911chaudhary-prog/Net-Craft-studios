@@ -72,7 +72,7 @@ const Footer = () => {
       {/* Bottom Text */}
       <div ref={textRef} className="mt-12 flex flex-col items-center text-center font-sans text-[11px] tracking-widest text-[#0D0D0D]/50 uppercase leading-relaxed">
         <p>NETCRAFT WEB STUDIO - CONCEPT PROJECT</p>
-        <p>MADE BY PRIYANSHU CHAUDHARY.</p>
+        <p>MADE BY Priyanshu.</p>
       </div>
 
     </footer>

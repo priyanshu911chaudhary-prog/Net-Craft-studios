@@ -146,4 +146,4 @@ The validation suite covers route navigation, responsive Canvas behavior, animat
 - Reduced-motion support is targeted rather than comprehensive. Secondary gallery/team pinning and marquee motion remain areas for improvement; no WCAG compliance certification is claimed.
 - No repository-wide software license has been declared. Third-party materials may be subject to separate terms.
 
-Developed by [Priyanshu Chaudhary](https://github.com/priyanshu911chaudhary-prog).
+Developed by [Priyanshu](https://github.com/priyanshu911chaudhary-prog).
