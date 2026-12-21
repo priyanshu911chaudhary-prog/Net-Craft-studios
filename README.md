@@ -1,5 +1,7 @@
 # Net-Craft Studio
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-00C7B7?logo=netlify&logoColor=white)](https://net-craftt.netlify.app/)
+
 **A motion-led frontend engineering showcase built with React, GSAP and Canvas.**
 
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -11,7 +13,7 @@ Net-Craft Studio explores scroll-driven motion, editorial layouts and responsive
 
 [Engineering results](#engineering-results) · [Architecture](#architecture) · [Run locally](#run-locally) · [Validation](#validation)
 
-> **Release status:** This README describes the locally validated optimization candidate. Public deployment and final integration are pending asset-rights review. No live demo URL is verified yet.
+> **Release status:** The optimized application has been integrated into the main branch. Performance results are based on controlled local benchmarks.
 
 ## Engineering results
 
@@ -138,7 +140,7 @@ The validation suite covers route navigation, responsive Canvas behavior, animat
 ## Scope, limitations and asset rights
 
 - This is a frontend engineering concept, not an operating agency, completed client portfolio or enquiry-processing service.
-- Third-party reference-reel visuals, brand marks, photos and fonts are not claimed as original work. Their redistribution rights have not been established; deployment remains pending review or replacement with authorized assets.
+- Third-party reference-reel visuals, brand marks, photos and fonts are not claimed as original work. Third-party asset redistribution rights have not been independently verified.
 - The current static poster is the original first frame and is intentionally very dark in the source. A brighter replacement is not yet integrated.
 - The normal desktop experience still downloads all 300 frames. The legacy Lenis package is deprecated; migration is not included in the validated candidate.
 - Reduced-motion support is targeted rather than comprehensive. Secondary gallery/team pinning and marquee motion remain areas for improvement; no WCAG compliance certification is claimed.
